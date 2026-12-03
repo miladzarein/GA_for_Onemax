@@ -87,4 +87,15 @@ for gen in range(Gmax):
     #Preserve the best individual from the previous generation
     #to prevent losing the best solution
     population[0,:] = best_individual
-        
+
+
+#Calculate fitness values of the final population        
+fitness = np.sum(population,axis=1)
+
+#Find the best individual in the final population
+best_id = np.argmax(fitness)
+best_string = population[best_id,:]
+
+print('\nFinal Result')
+print(f'best chromosome:{''.join(map(str,best_string))}')
+print(f'final fitness value: {np.max(fitness)}')
