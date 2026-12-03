@@ -82,3 +82,9 @@ for gen in range(Gmax):
             # Flip the bit with probability pm (0 to 1 or 1 to 0)
             if np.random.rand() < pm:
                 population[i,j] = 1-population[i,j]
+
+
+    #Preserve the best individual from the previous generation
+    #to prevent losing the best solution
+    population[0,:] = best_individual
+        
