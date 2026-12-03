@@ -60,3 +60,17 @@ for gen in range(Gmax):
 
     # Replace the old population with the selected individuals
     population = new_population
+
+
+    #Single_point Crossover
+    for i in range(0,N-1,2):
+        if np.random.rand() < pc:
+            #Randomly select a crossover point
+            cross_point = np.random.randint(1,L)
+            #Save the chromosome parts after the crossover point 
+            temp1 = population[i,cross_point:].copy()
+            temp2 = population[i+1,cross_point:].copy()
+
+            #Exchange the chromosome segments between two parents
+            population[i,cross_point:] = temp2
+            population[i+1,cross_point:] = temp1
