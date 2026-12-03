@@ -32,4 +32,11 @@ for gen in range(Gmax):
         print(f'\nReached Optimal solution at generation {gen+1}')
         break
 
-    
+
+    # Find and save the best individual (Elitism)
+    best_id = np.argax(fitness)
+    best_individual = population[best_id,:].copy()
+
+
+    #Create an empty population for the next generation
+    new_population = np.zeros((N,L),dtype=int)
