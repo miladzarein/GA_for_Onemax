@@ -99,3 +99,19 @@ best_string = population[best_id,:]
 print('\nFinal Result')
 print(f'best chromosome:{''.join(map(str,best_string))}')
 print(f'final fitness value: {np.max(fitness)}')
+
+
+
+plt.figure(figsize=(8,5))
+# Plot the best fitness value across generations
+plt.plot(
+    range(1,len(best_fitness_history)+1),
+    best_fitness_history,
+    'b-',
+    linewidth = 2
+    )
+plt.xlabel("Generation")
+plt.ylabel("Best Fitness")
+plt.title("Ga for Onemax")
+plt.grid(True)
+plt.show()
