@@ -17,3 +17,19 @@ population = np.random.randint(0,2, size=(N,L))
 
 #store the best fitness value of each generation
 best_fitness_history = [] 
+
+
+#main GA Loop
+for gen in range(Gmax):
+    # In the OneMax problem, fitness is the number of 1s
+    fitness = np.sum(population,axis=1)
+
+    # Save the best fitness of the current generation
+    best_fitness_history.append(np.max(fitness))
+
+    # Check if the optimal solution has been found
+    if np.max(fitness) == L:
+        print(f'\nReached Optimal solution at generation {gen+1}')
+        break
+
+    
