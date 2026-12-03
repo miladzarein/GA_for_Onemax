@@ -158,6 +158,8 @@ Final fitness value: 20
 
 The algorithm plots the best fitness value across generations to illustrate the optimization process and the progress toward the optimal solution.
 
+<img width="786" height="492" alt="2" src="https://github.com/user-attachments/assets/ae8a5299-6ece-4d5f-b761-c07336b96c78" />
+
 ##
 
 ## Author
