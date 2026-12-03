@@ -74,3 +74,11 @@ for gen in range(Gmax):
             #Exchange the chromosome segments between two parents
             population[i,cross_point:] = temp2
             population[i+1,cross_point:] = temp1
+
+
+    #Bit-Flip Mutation
+    for i in range(N):
+        for j in range(L):
+            # Flip the bit with probability pm (0 to 1 or 1 to 0)
+            if np.random.rand() < pm:
+                population[i,j] = 1-population[i,j]
