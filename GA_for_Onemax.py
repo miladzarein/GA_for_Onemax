@@ -40,3 +40,23 @@ for gen in range(Gmax):
 
     #Create an empty population for the next generation
     new_population = np.zeros((N,L),dtype=int)
+
+
+
+    #Tournament Selection
+    for i in range(N):
+
+        # Randomly select k individuals from the population
+        id = np.random.choice(N,K, replace=False)
+
+        # Get the fitness values of selected individuals
+        tournament_fitness = fitness[id]
+
+        #Select the individual with the highest fitness
+        winner_id = np.argmax(tournament_fitness)
+
+        #Add the winner to the new population
+        new_population[i,:] = population[id[winner_id],:]
+
+    # Replace the old population with the selected individuals
+    population = new_population
