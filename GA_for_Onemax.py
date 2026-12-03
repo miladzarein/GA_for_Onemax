@@ -34,7 +34,7 @@ for gen in range(Gmax):
 
 
     # Find and save the best individual (Elitism)
-    best_id = np.argax(fitness)
+    best_id = np.argmax(fitness)
     best_individual = population[best_id,:].copy()
 
 
@@ -47,7 +47,7 @@ for gen in range(Gmax):
     for i in range(N):
 
         # Randomly select k individuals from the population
-        id = np.random.choice(N,K, replace=False)
+        id = np.random.choice(N,k, replace=False)
 
         # Get the fitness values of selected individuals
         tournament_fitness = fitness[id]
